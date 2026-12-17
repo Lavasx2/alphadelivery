@@ -1,0 +1,29 @@
+{
+  "configVersion": 0,
+  "apple": {
+    "info": {
+      "en-US": {
+        "title": "crust",
+        "subtitle": "Your new app starts here",
+        "description": "crust is an app in its earliest stage. The current build shows a simple home screen that marks the place where the finished experience will live, along with a clear way to return home if you land on a screen that does not exist.\n\nThe app is built with a modern native foundation, including smooth animations, haptic feedback, notification support and a clean visual style with gradients and blur effects.\n\nThis listing will be updated with full feature details once the app's main functionality has been built.",
+        "keywords": [
+          "starter",
+          "template",
+          "home",
+          "native",
+          "design"
+        ],
+        "promoText": ""
+      }
+    }
+  },
+  "play": {
+    "info": {
+      "en-US": {
+        "title": "crust",
+        "shortDescription": "A clean, native app foundation with a simple home screen and smooth design.",
+        "fullDescription": "crust is an early-stage mobile app that currently offers a simple home screen and a clear path back to it if you open a screen that cannot be found.\n\nThe app is built on a modern cross-platform foundation. It includes smooth animations, haptic feedback, gesture support and a clean visual style that uses gradients and blur effects. Notification support and local storage are part of the underlying build.\n\nThis description reflects what the current version contains. More details will be added here as the main functionality of the app is built out."
+      }
+    }
+  }
+}
