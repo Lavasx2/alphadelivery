@@ -27,7 +27,8 @@
       "expo-font"
     ],
     "android": {
-      "package": "app.crust.mm6xpm"
+      "package": "app.crust.mm6xpm",
+      "versionCode": 2
     }
   }
 }
