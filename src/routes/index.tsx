@@ -1,11 +1,9 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Flame, MapPin, Phone, ShoppingBag, Star, Bike, Clock } from "lucide-react";
 import { useMemo } from "react";
-import banner from "@/assets/crust-banner.jpg.asset.json";
 import { MENU_ITEMS, RESTAURANT, formatPrice } from "@/lib/menu";
 import { localizeItem } from "@/lib/menu-i18n";
 import { useCart } from "@/lib/cart";
-import { InstallApp } from "@/components/InstallApp";
 import { useI18n } from "@/lib/i18n";
 
 export const Route = createFileRoute("/")({
@@ -44,15 +42,6 @@ function HomePage() {
       {/* Hero */}
       <section className="relative overflow-hidden">
         <div className="absolute inset-0">
-          <img
-            src={banner.url}
-            alt="أطباق كراست تبسة: بيتزا، برغر، طاكوس وبانيني"
-            className="size-full object-cover object-center"
-            width={1200}
-            height={800}
-            fetchPriority="high"
-            decoding="async"
-          />
           <div className="absolute inset-0 bg-gradient-to-l from-background via-background/85 to-background/40" />
           <div className="absolute inset-0 bg-background/45 md:bg-transparent" />
         </div>
@@ -176,7 +165,6 @@ function HomePage() {
             referrerPolicy="no-referrer-when-downgrade"
           />
         </div>
-        <InstallApp />
       </section>
     </div>
   );
