@@ -10,7 +10,7 @@ export type Database = {
   // Allows to automatically instantiate createClient with right options
   // instead of createClient<Database, { PostgrestVersion: 'XX' }>(URL, KEY)
   __InternalSupabase: {
-    PostgrestVersion: "14.5"
+    PostgrestVersion: "14.17"
   }
   public: {
     Tables: {
@@ -20,6 +20,7 @@ export type Database = {
           updated_at: string
           value: string | null
         }
+        ComputedFields: never
         Insert: {
           key: string
           updated_at?: string
@@ -50,6 +51,7 @@ export type Database = {
           user_id: string
           vehicle: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           fee_amount?: number | null
@@ -99,6 +101,7 @@ export type Database = {
           price: number
           sort_order: number
         }
+        ComputedFields: never
         Insert: {
           available?: boolean
           category: string
@@ -136,7 +139,7 @@ export type Database = {
           delivery_fee: number
           distance_km: number | null
           id: string
-          items: Json
+          items: NonNullable<Json>
           lat: number | null
           lng: number | null
           maps_url: string | null
@@ -145,6 +148,7 @@ export type Database = {
           status: string
           total: number
         }
+        ComputedFields: never
         Insert: {
           accepted_at?: string | null
           address: string
@@ -155,7 +159,7 @@ export type Database = {
           delivery_fee?: number
           distance_km?: number | null
           id?: string
-          items: Json
+          items: NonNullable<Json>
           lat?: number | null
           lng?: number | null
           maps_url?: string | null
@@ -174,7 +178,7 @@ export type Database = {
           delivery_fee?: number
           distance_km?: number | null
           id?: string
-          items?: Json
+          items?: NonNullable<Json>
           lat?: number | null
           lng?: number | null
           maps_url?: string | null
@@ -190,6 +194,7 @@ export type Database = {
           created_at: string
           email: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email: string
@@ -210,6 +215,7 @@ export type Database = {
           phone: string | null
           role: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email?: string | null
@@ -237,6 +243,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
