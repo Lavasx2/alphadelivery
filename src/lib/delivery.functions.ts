@@ -2,7 +2,7 @@ import { createServerFn } from "@tanstack/react-start";
 
 const GATEWAY_URL = "https://connector-gateway.lovable.dev/google_maps";
 
-// Restaurant coordinates (Crust Tebessa)
+// Point the delivery distance is measured from
 const ORIGIN = { latitude: 35.4066917, longitude: 8.1204584 };
 
 /** Farthest deliverable point: Commune of El Hammamet, Tébessa */

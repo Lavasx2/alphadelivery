@@ -9,16 +9,16 @@ import { addOwnerByEmail, uploadMenuImage } from "@/lib/menu-admin.functions";
 export const Route = createFileRoute("/dashboard")({
   head: () => ({
     meta: [
-      { title: "لوحة المطعم | كراست تبسة" },
+      { title: "لوحة المطعم | Pizzology" },
       {
         name: "description",
         content:
-          "لوحة تحكم صاحب مطعم كراست تبسة: متابعة الطلبات، تعديل المنيو والأسعار والصور، والموافقة على الموصلين.",
+          "لوحة تحكم صاحب مطعم Pizzology: متابعة الطلبات، تعديل المنيو والأسعار والصور، والموافقة على الموصلين.",
       },
-      { property: "og:title", content: "لوحة المطعم | كراست تبسة" },
+      { property: "og:title", content: "لوحة المطعم | Pizzology" },
       {
         property: "og:description",
-        content: "إدارة الطلبات والمنيو والموصلين في كراست تبسة.",
+        content: "إدارة الطلبات والمنيو والموصلين في Pizzology.",
       },
     ],
   }),

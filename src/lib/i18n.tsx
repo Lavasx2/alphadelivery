@@ -91,10 +91,10 @@ const ar: Dict = {
   ownerNotRegistered: "هذا البريد ليس له حساب بعد — اطلب منه إنشاء حساب أولاً.",
   // home
   ratingOn: "تقييمات على قوقل",
-  heroTitle: "كراست — مأكولات و مشروبات",
-  heroTitle2: "في قلب تبسة",
+  heroTitle: "علم البيتزا",
+  heroTitle2: "يصلك ساخناً إلى باب بيتك",
   heroDesc:
-    "بيتزا، طاكوس، برغر، مقلوب وصوفلي — مكونات طازجة كل يوم. اطلب من المنزل ونوصل لك ساخناً.",
+    "بيتزا محضّرة عند الطلب بعجينة طازجة ومكونات مختارة. اطلب من Pizzology ونوصلها إليك ساخنة.",
   orderNow: "اطلب الآن",
   settings: "الإعدادات",
   courierFeeTitle: "رسوم الانتساب كموصل",
@@ -129,8 +129,8 @@ const ar: Dict = {
   activeLabel: "نشِط",
   subUntil: "الاشتراك ينتهي في",
   ourLocation: "موقعنا على الخريطة",
-  feature1Title: "طعم كراست",
-  feature1Desc: "بيتزا وطاكوس وبرغر محضّرة عند الطلب بوصفات البيت الخاصة",
+  feature1Title: "طعم Pizzology",
+  feature1Desc: "بيتزا محضّرة عند الطلب بعجينة طازجة ووصفاتنا الخاصة",
   feature2Title: "توصيل للمنازل",
   feature2Desc: "اطلب أونلاين من الموقع ونوصل طلبك ساخناً إلى باب دارك في تبسة",
   feature3Title: "طازج دائماً",
@@ -139,12 +139,13 @@ const ar: Dict = {
   mostOrderedDesc: "أطباقنا التي يعشقها زبائننا",
   fullMenu: "المنيو الكامل",
   visitUs: "تفضل بزيارتنا",
-  mapTitle: "موقع كراست تبسة على الخريطة",
+  mapTitle: "موقع Pizzology على الخريطة",
   installApp: "حمّل التطبيق",
   installHint: "افتح قائمة المشاركة ثم اختر «إضافة إلى الشاشة الرئيسية»",
   add_: "أضف +",
   // menu page
   menuIntro: "كل أطباقنا محضّرة طازجة عند الطلب — اختر وأضف لسلتك",
+  menuEmpty: "المنيو الجديد قيد التحضير — ستظهر الأصناف هنا قريباً",
   all: "الكل",
   desserts: "الحلويات",
   dessertsDesc: "لمسة حلوة تختم بها وجبتك",
@@ -210,7 +211,7 @@ const ar: Dict = {
   removeItem: "حذف من السلة",
   // footer
   footerAbout:
-    "بيتزا، طاكوس وبرغر بمكونات طازجة. اطلب من المنزل ونوصل لك أينما كنت في تبسة.",
+    "Pizzology — علم البيتزا. اطلب من المنزل ونوصل طلبك ساخناً إلى باب بيتك.",
   info: "معلومات",
   links: "روابط",
   onGoogleMaps: "على قوقل مابس",
@@ -289,10 +290,10 @@ const en: Dict = {
   addToCart: "Add to cart",
   ownerNotRegistered: "This email has no account yet — ask them to sign up first.",
   ratingOn: "Google reviews",
-  heroTitle: "Crust — Snacks & Drinks",
-  heroTitle2: "in the heart of Tebessa",
+  heroTitle: "The science of pizza",
+  heroTitle2: "delivered hot to your door",
   heroDesc:
-    "Pizza, tacos, burgers, makloub and soufflé — fresh ingredients every day. Order from home and we deliver it hot.",
+    "Pizza made to order with fresh dough and carefully chosen ingredients. Order from Pizzology and we deliver it hot.",
   orderNow: "Order now",
   settings: "Settings",
   courierFeeTitle: "Courier joining fee",
@@ -327,8 +328,8 @@ const en: Dict = {
   activeLabel: "Active",
   subUntil: "Subscription ends on",
   ourLocation: "Find us on the map",
-  feature1Title: "The Crust taste",
-  feature1Desc: "Pizza, tacos and burgers made to order with our own house recipes",
+  feature1Title: "The Pizzology taste",
+  feature1Desc: "Pizza made to order with fresh dough and our own recipes",
   feature2Title: "Home delivery",
   feature2Desc: "Order online and we bring your food hot to your door in Tebessa",
   feature3Title: "Always fresh",
@@ -337,11 +338,12 @@ const en: Dict = {
   mostOrderedDesc: "The dishes our customers love",
   fullMenu: "Full menu",
   visitUs: "Come visit us",
-  mapTitle: "Crust Tebessa location on the map",
+  mapTitle: "Pizzology location on the map",
   installApp: "Install the app",
   installHint: "Open the share menu and choose “Add to Home Screen”",
   add_: "Add +",
   menuIntro: "Everything is prepared fresh to order — pick and add to your cart",
+  menuEmpty: "The new menu is on its way — dishes will appear here soon",
   all: "All",
   desserts: "Desserts",
   dessertsDesc: "A sweet finish to your meal",
@@ -405,7 +407,7 @@ const en: Dict = {
   increase: "Increase quantity",
   removeItem: "Remove from cart",
   footerAbout:
-    "Pizza, tacos and burgers with fresh ingredients. Order from home and we deliver anywhere in Tebessa.",
+    "Pizzology — the science of pizza. Order from home and we deliver it hot to your door.",
   info: "Information",
   links: "Links",
   onGoogleMaps: "on Google Maps",
@@ -486,10 +488,10 @@ const fr: Dict = {
   ownerNotRegistered:
     "Cet e-mail n'a pas encore de compte — demandez-lui de s'inscrire d'abord.",
   ratingOn: "avis Google",
-  heroTitle: "Crust — Snacks & Drinks",
-  heroTitle2: "au cœur de Tébessa",
+  heroTitle: "La science de la pizza",
+  heroTitle2: "livrée chaude à votre porte",
   heroDesc:
-    "Pizza, tacos, burgers, makloub et soufflé — des ingrédients frais chaque jour. Commandez de chez vous, on livre chaud.",
+    "Des pizzas préparées à la commande, pâte fraîche et ingrédients choisis. Commandez chez Pizzology, on livre chaud.",
   orderNow: "Commander",
   settings: "Paramètres",
   courierFeeTitle: "Frais d'adhésion livreur",
@@ -524,8 +526,8 @@ const fr: Dict = {
   activeLabel: "Actif",
   subUntil: "Abonnement valable jusqu'au",
   ourLocation: "Nous trouver sur la carte",
-  feature1Title: "Le goût Crust",
-  feature1Desc: "Pizzas, tacos et burgers préparés à la commande, recettes maison",
+  feature1Title: "Le goût Pizzology",
+  feature1Desc: "Des pizzas préparées à la commande, pâte fraîche et recettes maison",
   feature2Title: "Livraison à domicile",
   feature2Desc: "Commandez en ligne, on livre chaud jusqu'à votre porte à Tébessa",
   feature3Title: "Toujours frais",
@@ -534,11 +536,12 @@ const fr: Dict = {
   mostOrderedDesc: "Les plats préférés de nos clients",
   fullMenu: "Menu complet",
   visitUs: "Venez nous voir",
-  mapTitle: "Emplacement de Crust Tébessa sur la carte",
+  mapTitle: "Emplacement de Pizzology sur la carte",
   installApp: "Installer l'application",
   installHint: "Ouvrez le menu Partager puis « Sur l'écran d'accueil »",
   add_: "Ajouter +",
   menuIntro: "Tout est préparé frais à la commande — choisissez et ajoutez au panier",
+  menuEmpty: "Le nouveau menu arrive — les plats apparaîtront ici bientôt",
   all: "Tout",
   desserts: "Desserts",
   dessertsDesc: "Une touche sucrée pour finir",
@@ -605,7 +608,7 @@ const fr: Dict = {
   increase: "Augmenter la quantité",
   removeItem: "Retirer du panier",
   footerAbout:
-    "Pizza, tacos et burgers avec des ingrédients frais. Commandez de chez vous, on livre partout à Tébessa.",
+    "Pizzology — la science de la pizza. Commandez de chez vous, on livre chaud à votre porte.",
   info: "Informations",
   links: "Liens",
   onGoogleMaps: "sur Google Maps",
@@ -630,13 +633,13 @@ export function I18nProvider({ children }: { children: ReactNode }) {
   const [lang, setLangState] = useState<Lang>("ar");
 
   useEffect(() => {
-    const stored = localStorage.getItem("crust-lang") as Lang | null;
+    const stored = localStorage.getItem("pizzology-lang") as Lang | null;
     if (stored && stored in DICTS) setLangState(stored);
   }, []);
 
   const setLang = useCallback((l: Lang) => {
     setLangState(l);
-    localStorage.setItem("crust-lang", l);
+    localStorage.setItem("pizzology-lang", l);
   }, []);
 
   const dir = lang === "ar" ? "rtl" : "ltr";

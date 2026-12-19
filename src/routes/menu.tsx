@@ -1,9 +1,9 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useMemo, useState } from "react";
 import { Cake, Flame, UtensilsCrossed } from "lucide-react";
-import { MENU_ITEMS, SUPPLEMENTS, formatPrice } from "@/lib/menu";
+import { formatPrice } from "@/lib/menu";
 import { listMenuItems } from "@/lib/menu-public.functions";
-import { localizeItem, localizeSupplement } from "@/lib/menu-i18n";
+import { localizeItem } from "@/lib/menu-i18n";
 import { useCart } from "@/lib/cart";
 import { useI18n } from "@/lib/i18n";
 
@@ -12,12 +12,7 @@ const DESSERT_CATEGORIES = ["حلويات", "الحلويات", "Desserts", "des
 
 export const Route = createFileRoute("/menu")({
   loader: async () => {
-    try {
-      const items = await listMenuItems();
-      return { items: items.length > 0 ? items : MENU_ITEMS };
-    } catch {
-      return { items: MENU_ITEMS };
-    }
+    return { items: await listMenuItems() };
   },
   errorComponent: () => (
     <div className="mx-auto max-w-6xl px-4 py-16 text-center">
@@ -32,16 +27,16 @@ export const Route = createFileRoute("/menu")({
   ),
   head: () => ({
     meta: [
-      { title: "المنيو | كراست تبسة" },
+      { title: "المنيو | Pizzology" },
       {
         name: "description",
         content:
-          "منيو كراست تبسة الكامل — بيتزا، طاكوس، برغر، مقلوب، صوفلي، سلطات وبوكس بأسعار واضحة. اطلب للمنزل في تبسة.",
+          "منيو Pizzology — بيتزا محضّرة عند الطلب بأسعار واضحة. اختر وأضف إلى سلتك واطلب للمنزل.",
       },
-      { property: "og:title", content: "المنيو | كراست تبسة" },
+      { property: "og:title", content: "المنيو | Pizzology" },
       {
         property: "og:description",
-        content: "بيتزا، برغر، طاكوس وباستا — اطلب من المنزل في تبسة.",
+        content: "اختر بيتزاك من منيو Pizzology واطلبها إلى باب بيتك.",
       },
     ],
   }),
@@ -89,7 +84,17 @@ function MenuPage() {
         {t("menuIntro")}
       </p>
 
+      {mainItems.length === 0 && dessertItems.length === 0 && (
+        <div className="mt-10 rounded-3xl border-2 border-dashed border-border bg-card p-10 text-center">
+          <span className="mx-auto flex size-14 items-center justify-center rounded-2xl bg-accent text-accent-foreground">
+            <UtensilsCrossed className="size-7" />
+          </span>
+          <p className="mt-4 text-lg font-bold">{t("menuEmpty")}</p>
+        </div>
+      )}
+
       {/* Category filter */}
+      {mainItems.length > 0 && (
       <div className="-mx-4 mt-6 flex snap-x gap-2 overflow-x-auto px-4 pb-2 sm:mx-0 sm:mt-8 sm:flex-wrap sm:overflow-visible sm:px-0">
         {[null, ...categories].map((c) => (
           <button
@@ -105,6 +110,7 @@ function MenuPage() {
           </button>
         ))}
       </div>
+      )}
 
       <div className="mt-8 grid gap-4 sm:mt-10 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3">
         {items.map((item) => (
@@ -162,6 +168,7 @@ function MenuPage() {
       </div>
 
       {/* Desserts — own sweet palette, filled by the owner from the dashboard */}
+      {dessertItems.length > 0 && (
       <section className="mt-14 overflow-hidden rounded-3xl border border-sweet/40 bg-gradient-to-br from-sweet/15 via-sweet-cream/10 to-sweet-soft/15 p-6 sm:p-8">
         <div className="flex items-center gap-2">
           <Cake className="size-6 text-sweet" />
@@ -171,11 +178,7 @@ function MenuPage() {
         </div>
         <p className="mt-1 text-sm text-muted-foreground">{t("dessertsDesc")}</p>
 
-        {dessertItems.length === 0 ? (
-          <p className="mt-6 rounded-2xl border border-dashed border-sweet/40 bg-sweet-cream/10 p-6 text-center text-sm text-muted-foreground">
-            {t("dessertsEmpty")}
-          </p>
-        ) : (
+        {(
           <div className="mt-6 grid gap-4 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3">
             {dessertItems.map((item) => (
               <div
@@ -227,25 +230,8 @@ function MenuPage() {
           </div>
         )}
       </section>
+      )}
 
-      <div className="mt-14 grid gap-6 md:grid-cols-2">
-        {[
-          { title: t("pizzaSupplements"), list: SUPPLEMENTS.pizza },
-          { title: t("tacosSupplements"), list: SUPPLEMENTS.tacos },
-        ].map((block) => (
-          <div key={block.title} className="rounded-2xl border border-border bg-card p-6">
-            <h2 className="text-xl font-black text-primary">{block.title}</h2>
-            <ul className="mt-4 space-y-2 text-sm">
-              {block.list.map((s) => (
-                <li key={s.name} className="flex justify-between border-b border-border/60 pb-2">
-                  <span>{localizeSupplement(s.name, lang)}</span>
-                  <span className="font-bold">{formatPrice(s.price)}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
-        ))}
-      </div>
     </div>
   );
 }

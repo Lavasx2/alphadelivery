@@ -11,16 +11,16 @@ import { submitCourierPayment } from "@/lib/courier-payment.functions";
 export const Route = createFileRoute("/courier")({
   head: () => ({
     meta: [
-      { title: "منطقة الموصلين | كراست تبسة" },
+      { title: "منطقة الموصلين | Pizzology" },
       {
         name: "description",
         content:
-          "سجّل كموصل طلبات لدى كراست تبسة، وتابع الطلبات الجديدة واقبلها من هاتفك.",
+          "سجّل كموصل طلبات لدى Pizzology، وتابع الطلبات الجديدة واقبلها من هاتفك.",
       },
-      { property: "og:title", content: "منطقة الموصلين | كراست تبسة" },
+      { property: "og:title", content: "منطقة الموصلين | Pizzology" },
       {
         property: "og:description",
-        content: "قبول طلبات التوصيل ومتابعتها لموصلي كراست تبسة.",
+        content: "قبول طلبات التوصيل ومتابعتها لموصلي Pizzology.",
       },
     ],
   }),

@@ -5,7 +5,7 @@ type LatLng = { lat: number; lng: number };
 declare global {
   interface Window {
     google?: unknown;
-    __crustMapsInit?: () => void;
+    __pizzologyMapsInit?: () => void;
   }
 }
 
@@ -20,9 +20,9 @@ function loadMaps(): Promise<void> {
       reject(new Error("NO_MAPS_KEY"));
       return;
     }
-    window.__crustMapsInit = () => resolve();
+    window.__pizzologyMapsInit = () => resolve();
     const s = document.createElement("script");
-    s.src = `https://maps.googleapis.com/maps/api/js?key=${key}&loading=async&callback=__crustMapsInit${
+    s.src = `https://maps.googleapis.com/maps/api/js?key=${key}&loading=async&callback=__pizzologyMapsInit${
       channel ? `&channel=${channel}` : ""
     }`;
     s.async = true;

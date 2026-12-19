@@ -6,14 +6,15 @@ import {
   useRouter,
   HeadContent,
   Scripts,
+  type ErrorComponentProps,
 } from "@tanstack/react-router";
 import { useEffect, type ReactNode } from "react";
-import { MapPin, Phone, ShoppingBag, Star, UtensilsCrossed } from "lucide-react";
+import { ShoppingBag } from "lucide-react";
 
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { CartProvider, useCart } from "../lib/cart";
-import { RESTAURANT } from "../lib/menu";
+import logo from "../assets/pizzology-logo.png.asset.json";
 import { AuthProvider } from "../lib/auth";
 import { I18nProvider, useI18n } from "../lib/i18n";
 import { AccountMenu, LanguageSwitcher } from "../components/HeaderControls";
@@ -42,7 +43,7 @@ function NotFoundComponent() {
   );
 }
 
-function ErrorComponent({ error, reset }: { error: Error; reset: () => void }) {
+function ErrorComponent({ error, reset }: ErrorComponentProps) {
   console.error(error);
   const router = useRouter();
   useEffect(() => {
@@ -90,25 +91,25 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
           content:
             "width=device-width, initial-scale=1, viewport-fit=cover",
         },
-        { name: "theme-color", content: "#1a1a1a" },
-        { title: "كراست تبسة | Crust Tebessa — بيتزا وطاكوس وبرغر وتوصيل للمنازل" },
+        { name: "theme-color", content: "#fdfaf0" },
+        { title: "Pizzology — علم البيتزا | اطلب بيتزا للمنزل" },
         {
           name: "description",
           content:
-            "مطعم كراست تبسة — بيتزا، طاكوس، برغر، مقلوب وصوفلي. اطلب من المنزل ونوصل لك في تبسة. تقييم 4.9 على قوقل مابس.",
+            "Pizzology — بيتزا محضّرة عند الطلب. اطلب من المنزل ونوصلها إليك ساخنة.",
         },
-        { property: "og:title", content: "كراست تبسة | Crust Tebessa" },
+        { property: "og:title", content: "Pizzology — علم البيتزا" },
         {
           property: "og:description",
           content:
-            "بيتزا، طاكوس وبرغر في قلب تبسة. اطلب أونلاين ونوصل لك للمنزل.",
+            "اطلب بيتزاك من Pizzology أونلاين ونوصلها إلى باب بيتك.",
         },
         { property: "og:type", content: "website" },
         { name: "twitter:card", content: "summary_large_image" },
         { name: "mobile-web-app-capable", content: "yes" },
         { name: "apple-mobile-web-app-capable", content: "yes" },
-        { name: "apple-mobile-web-app-status-bar-style", content: "black-translucent" },
-        { name: "apple-mobile-web-app-title", content: "كراست" },
+        { name: "apple-mobile-web-app-status-bar-style", content: "default" },
+        { name: "apple-mobile-web-app-title", content: "Pizzology" },
       ],
       links: [
         { rel: "stylesheet", href: appCss },
@@ -161,12 +162,13 @@ function Header() {
     <header className="sticky top-0 z-50 border-b border-border bg-background/90 backdrop-blur">
       <div className="mx-auto grid max-w-6xl grid-cols-[minmax(0,1fr)_auto] items-center gap-2 px-3 py-2.5 sm:flex sm:justify-between sm:px-4 sm:py-3">
         <Link to="/" className="flex min-w-0 items-center gap-2">
-          <span className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-primary text-primary-foreground">
-            <UtensilsCrossed className="size-5" />
-          </span>
-          <span className="truncate text-base font-extrabold sm:text-lg">
-            كراست <span className="text-primary">تبسة</span>
-          </span>
+          <img
+            src={logo.url}
+            alt="Pizzology"
+            width={1920}
+            height={599}
+            className="h-9 w-auto sm:h-11"
+          />
         </Link>
         <nav className="flex shrink-0 items-center gap-0.5 sm:gap-1">
           <Link
@@ -208,42 +210,18 @@ function Footer() {
   const { t } = useI18n();
   return (
     <footer className="border-t border-border bg-card">
-      <div className="mx-auto grid max-w-6xl gap-8 px-4 py-10 md:grid-cols-3">
+      <div className="mx-auto grid max-w-6xl gap-8 px-4 py-10 md:grid-cols-2">
         <div>
-          <div className="flex items-center gap-2">
-            <span className="flex size-9 items-center justify-center rounded-lg bg-primary text-primary-foreground">
-              <UtensilsCrossed className="size-5" />
-            </span>
-            <span className="text-lg font-extrabold">
-              Crust <span className="text-primary">Tebessa</span>
-            </span>
-          </div>
+          <img
+            src={logo.url}
+            alt="Pizzology"
+            width={1920}
+            height={599}
+            loading="lazy"
+            className="h-12 w-auto"
+          />
           <p className="mt-3 text-sm text-muted-foreground">{t("footerAbout")}</p>
         </div>
-        <div>
-          <h3 className="font-bold">{t("info")}</h3>
-          <ul className="mt-3 space-y-2 text-sm text-muted-foreground">
-            <li className="flex items-center gap-2">
-              <MapPin className="size-4 text-primary" />
-              {RESTAURANT.plusCode}, {RESTAURANT.address}
-            </li>
-            <li>
-              <a
-                href={`tel:${RESTAURANT.phone}`}
-                className="flex items-center gap-2 hover:text-primary"
-              >
-                <Phone className="size-4 text-primary" />
-                {RESTAURANT.phone}
-              </a>
-            </li>
-            <li className="flex items-center gap-2">
-              <Star className="size-4 text-primary" />
-              {RESTAURANT.rating} {t("onGoogleMaps")} ({RESTAURANT.ratingCount}{" "}
-              {t("reviews")})
-            </li>
-          </ul>
-        </div>
-
         <div>
           <h3 className="font-bold">{t("links")}</h3>
           <ul className="mt-3 space-y-2 text-sm">
@@ -257,21 +235,11 @@ function Footer() {
                 {t("orderHome")}
               </Link>
             </li>
-            <li>
-              <a
-                href={RESTAURANT.mapsUrl}
-                target="_blank"
-                rel="noreferrer"
-                className="text-muted-foreground hover:text-primary"
-              >
-                {t("ourGooglePage")}
-              </a>
-            </li>
           </ul>
         </div>
       </div>
       <div className="border-t border-border py-4 text-center text-xs text-muted-foreground">
-        © {new Date().getFullYear()} Crust Tebessa — {t("rights")}
+        © {new Date().getFullYear()} Pizzology — {t("rights")}
       </div>
     </footer>
   );

@@ -12,16 +12,16 @@ const MapPicker = lazy(() => import("@/components/MapPicker"));
 export const Route = createFileRoute("/order")({
   head: () => ({
     meta: [
-      { title: "اطلب للمنزل | كراست تبسة" },
+      { title: "اطلب للمنزل | Pizzology" },
       {
         name: "description",
         content:
-          "اطلب من كراست تبسة ونوصل لك للمنزل — أكمل سلة الطلبات وأدخل اسمك ورقم هاتفك وعنوانك.",
+          "اطلب من Pizzology ونوصل لك للمنزل — أكمل سلة الطلبات وأدخل اسمك ورقم هاتفك وعنوانك.",
       },
-      { property: "og:title", content: "اطلب للمنزل | كراست تبسة" },
+      { property: "og:title", content: "اطلب للمنزل | Pizzology" },
       {
         property: "og:description",
-        content: "أكمل طلبك من كراست تبسة ونوصله ساخناً إلى باب دارك.",
+        content: "أكمل طلبك من Pizzology ونوصله ساخناً إلى باب دارك.",
       },
     ],
   }),
